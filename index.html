@@ -324,7 +324,7 @@ const CONFIG={
   {tier:"VIP 장례",name:"VIP 장례",price:"별도문의",won:0,vip:true,feat:true,items:["특별서비스: 국가 행사급 의전 시스템","특별서비스: 전문 경호팀 / 의전팀 배치","운구차량: 관내 이송 제공","빈소용품: 영좌설치, 품목일체","고인용품: 관, 수의, 용품일체","입관용품: 소렴과 대렴 용품 일체","장의차량: 리무진 및 장의버스 무제한","장지용품: 최고급 봉안함"],verified:true,extra:"금액은 상담 후 안내합니다."}],
  steps:[["장례 상담","장례가 발생하면 상담으로 절차와 비용을 안내합니다."],["장례 진행 및 서비스 지원","선택한 상품에 따라 장례 진행을 지원합니다."],["장지 및 봉안시설 선택 상담","제휴가 확정된 시설 중심으로 상담합니다."],["장례 이후 행정 절차 안내","장례 후 필요한 행정 절차를 안내합니다."]],
  report:{ready:false,text:"활동 보고 준비 중입니다. 첫 번째 지원사업을 준비하고 있습니다.",future:["후원금 수입","장례 지원 건수","지원 사용 금액","현물 및 서비스 후원 내역","사업 운영비","잔여 재원","연간 활동 보고서"]},
- inquiry:["후불제 상조 가입 상담","장례 발생 상담","장지 관련 상담","원로 예술인 장례 지원 문의","기업 후원 및 파트너십","기타 문의"],
+ inquiry:["장례 발생 상담","장지 관련 상담","원로 예술인 장례 지원 문의","기업 후원 및 파트너십","기타 문의"],
  faq:[
   ["후불제 상조란 무엇인가요?","장례가 발생한 후 서비스 이용에 따라 비용을 정산하는 방식의 상조 서비스입니다.",1],
   ["무료 회원가입 시 혜택이 있나요?","무료 회원가입만 해도 장례 시 3단 화환을 무료로 제공합니다. 제공 조건과 세부 사항은 확정 후 안내합니다.",0],["상조 상품은 언제 결제하나요?","결제 시점과 방식은 실제 계약 조건 확인 후 안내합니다.",0],
@@ -366,7 +366,7 @@ const tel=$("#mTel");CONFIG.phone?tel.href="tel:"+CONFIG.phone.replace(/[^\d+]/g
 $("#faqList").innerHTML=CONFIG.faq.map(([q,a,ok])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p>${ok?"":`<span class="chk">담당자 확인 필요</span>`}</details>`).join("");
 /* 폼 */
 const sel=$("#k");sel.innerHTML=CONFIG.inquiry.map(o=>`<option>${esc(o)}</option>`).join("");
-const map={상조:0,지원:3,추천:3,후원:4,기업:4};
+const map={상조:4,지원:2,추천:2,후원:3,기업:3};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-type]");if(a)sel.selectedIndex=map[a.dataset.type]??0});
 $("#form").addEventListener("submit",e=>{e.preventDefault();
  const v={n:$("#n").value.trim(),t:$("#t").value.trim(),m:$("#m").value.trim(),c:$("#c").checked};
