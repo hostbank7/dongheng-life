@@ -30,6 +30,7 @@ section{padding:96px 0}
 header{position:sticky;top:0;z-index:20;background:rgba(247,242,232,.95);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .bar{display:flex;align-items:center;gap:20px;height:68px}
 .logo{font-family:var(--serif);font-weight:600;font-size:18px;text-decoration:none;color:var(--navy);white-space:nowrap}
+.logo{display:inline-flex;align-items:center}.logo img{display:block;height:52px;width:auto;padding:4px 0}@media(max-width:600px){.logo img{height:42px}}
 nav{margin-left:auto}
 nav>ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav a{display:block;padding:8px 10px;text-decoration:none;font-size:14px}
@@ -129,7 +130,7 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="logo" href="#home">문화예술인동행라이프</a>
+<a class="logo" href="#home"><img src="logo.png" alt="문화예술인동행라이프" width="298" height="160"></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">메뉴</button>
 <nav id="nav" aria-label="주 메뉴"><ul id="navList"></ul></nav>
 <div class="hbtns"><a class="btn ghost" href="#join">무료 회원가입</a><a class="btn ghost" href="#contact" data-type="상조">상조 가입 상담</a><a class="btn" href="#contact" data-type="지원">예술인 장례 지원·후원 문의</a></div>
