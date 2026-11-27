@@ -212,12 +212,6 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 <div class="status" id="reportBox"></div>
 </div></section>
 
-<section id="company"><div class="wrap">
-<h2>기술과 서비스로 더 나은 장례 문화를 만듭니다.</h2>
-<dl class="card" style="display:grid;grid-template-columns:160px 1fr;gap:10px 16px;margin:32px 0 0" id="coBox"></dl>
-<p class="small" style="margin-top:12px">대표자 소개, 연혁, 협력기관은 확인된 사실만 게시합니다. 확정되지 않은 협약·제휴·인증·수상 내역은 표시하지 않습니다.</p>
-</div></section>
-
 <section id="faq" class="alt"><div class="wrap">
 <h2>자주 묻는 질문</h2>
 <div id="faqList" style="margin-top:24px;max-width:780px"></div>
@@ -342,7 +336,7 @@ const PH="확인 후 입력 예정";
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
 /* 메뉴 */
 const main=[["홈","#home"],["후불제 상조","#products"],["장례부터 장지까지","#process"],["예술인 장례 지원","#support"],["후원·파트너십","#partner"]];
-const sub=[["무료 회원가입","#join"],["지원 사례·활동 소식","#report"],["회사 소개","#company"],["자주 묻는 질문","#faq"],["상담 신청","#contact"]];
+const sub=[["무료 회원가입","#join"],["지원 사례·활동 소식","#report"],["자주 묻는 질문","#faq"],["상담 신청","#contact"]];
 $("#navList").innerHTML=main.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("")+
  `<li class="more"><button aria-expanded="false" aria-haspopup="true">더보기</button><ul>${sub.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("")}</ul></li>`;
 const tg=$(".menu-toggle"),nav=$("#nav"),more=$(".more");
@@ -359,9 +353,7 @@ $("#stepList").innerHTML=CONFIG.steps.map((s,i)=>`<div class="step"><b>${i+1}단
 const R=CONFIG.report;
 $("#reportBox").innerHTML=`<h3>${esc(R.text)}</h3><p class="small">데이터가 확보되면 아래 항목을 공개합니다. 확보 전에는 임의의 숫자를 표시하지 않습니다.</p><ul class="list">${R.future.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`;
 const C=CONFIG.company;
-$("#coBox").innerHTML=[["회사명",C.name],["대표자",C.rep],["주소",C.address],["고객센터(24시간)",CONFIG.phone],["팩스",C.fax],["이메일",CONFIG.email],["사업자 정보",C.biz]].map(([k,v])=>`<dt style="color:var(--mute)">${k}</dt><dd style="margin:0">${v?esc(v):`<span class="chk" style="margin:0">${PH}</span>`}</dd>`).join("");
 $("#fInfo").innerHTML=`${esc(C.name)} (${esc(C.biz)})<br>대표이사 ${esc(C.rep)}<br>${esc(C.address)}<br>고객센터(24시간) <a href="tel:${esc(CONFIG.phone.replace(/[^\d+]/g,''))}">${esc(CONFIG.phone)}</a> · 팩스 ${esc(C.fax)}<br>이메일 <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
-$("#coBox").querySelectorAll("dd").forEach(d=>{const t=d.textContent;if(t===CONFIG.email)d.innerHTML=`<a href="mailto:${esc(t)}">${esc(t)}</a>`;if(t===CONFIG.phone)d.innerHTML=`<a href="tel:${esc(t.replace(/[^\d+]/g,''))}">${esc(t)}</a>`});
 const tel=$("#mTel");CONFIG.phone?tel.href="tel:"+CONFIG.phone.replace(/[^\d+]/g,""):(tel.removeAttribute("href"),tel.onclick=()=>{location.hash="#contact"},tel.style.cursor="pointer");
 $("#faqList").innerHTML=CONFIG.faq.map(([q,a,ok])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p>${ok?"":`<span class="chk">담당자 확인 필요</span>`}</details>`).join("");
 /* 폼 */
