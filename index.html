@@ -336,7 +336,7 @@ const PH="확인 후 입력 예정";
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
 /* 메뉴 */
 const main=[["홈","#home"],["후불제 상조","#products"],["장례부터 장지까지","#process"],["예술인 장례 지원","#support"],["후원·파트너십","#partner"]];
-const sub=[["무료 회원가입","#join"],["지원 사례·활동 소식","#report"],["자주 묻는 질문","#faq"],["상담 신청","#contact"]];
+const sub=[["지원 사례·활동 소식","#report"],["자주 묻는 질문","#faq"],["상담 신청","#contact"]];
 $("#navList").innerHTML=main.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("")+
  `<li class="more"><button aria-expanded="false" aria-haspopup="true">더보기</button><ul>${sub.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("")}</ul></li>`;
 const tg=$(".menu-toggle"),nav=$("#nav"),more=$(".more");
