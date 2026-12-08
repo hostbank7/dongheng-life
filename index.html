@@ -116,15 +116,18 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 @media(max-width:900px){
  .herogrid,.mgrid{grid-template-columns:1fr;gap:28px}
  .herophoto{max-width:360px}
- .hero{min-height:calc(100vh - 127px);min-height:calc(100svh - 127px);align-items:center;padding:0}
- .hero .herogrid{padding-block:40px}
+ .hero{min-height:calc(100vh - 127px);min-height:calc(100svh - 127px);align-items:flex-end;padding:0}
+ .hero .herogrid{padding-block:40px 32px}
+ .hero .wrap{position:static}
+ .hero .herotext{position:relative;z-index:1}
  .hero .herotext h1{font-size:clamp(24px,7vw,44px)!important}
  .hero .herotext>p:not(:first-child){font-size:18px}
  .hero .row{margin-top:32px;gap:12px}
  .hero .row .btn{padding:14px 18px;flex:1 1 100%;text-align:center;font-size:16px}
- .hero .herophoto{display:none}
- .mphoto{display:block!important;margin:0 0 28px;max-width:220px}
- .mphoto img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+ .hero .herophoto{position:absolute;inset:0;max-width:none;margin:0;z-index:0}
+ .hero .herophoto img{width:100%;height:100%;object-fit:cover;object-position:center top;border:0}
+ .hero .herophoto figcaption{display:none}
+ .hero .herophoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,24,48,.05) 0%,rgba(14,24,48,.35) 35%,rgba(14,24,48,.88) 62%,#0e1830 82%)}
  nav,.hbtns{display:none}.menu-toggle{display:block}
  nav.show{display:block;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 24px}
  nav.show>ul{flex-direction:column}
@@ -162,7 +165,6 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 <h2 id="mh" style="font-size:15px;color:var(--gold);font-family:var(--sans);letter-spacing:.08em;margin-bottom:16px">정한용 대표 인사말</h2>
 <blockquote>평생 무대의 주인공이던 그들,<br>마지막 길은 혼자였습니다.</blockquote>
 <p class="who">전 국회의원 · 배우 정한용</p>
-<figure class="mphoto" style="display:none"><img alt="정한용 대표" loading="lazy"></figure>
 <p class="lead" style="margin-top:20px">모든 예술인이 존엄하게 마지막을 맞을 수 있도록, 문화예술인동행라이프를 시작했습니다.</p>
 <p class="lead" style="color:var(--navy);font-family:var(--serif);font-size:20px">마지막 길까지, 저희가 함께하겠습니다.</p>
 <div class="row" style="margin-top:24px"><a class="btn" href="#support">예술인 장례 지원사업 보기</a><a class="btn ghost" href="#contact" data-type="지원">지원 문의</a></div>
@@ -388,8 +390,6 @@ $("#joinForm").addEventListener("submit",e=>{e.preventDefault();
  if(first){$("#j-"+first).focus();$("#j-res").innerHTML="";return}
  $("#j-res").innerHTML=`<p class="ok">입력 형식은 정상입니다. 단, 데모 폼이므로 <b>가입이 완료되지 않았고 정보도 저장되지 않았습니다.</b> 회원 DB와 인증 연동 후 실제 가입이 가능합니다.</p>`;
 });
-
-{const hi=document.querySelector(".herophoto img"),mi=document.querySelector(".mphoto img");if(hi&&mi)mi.src=hi.src;}
 </script>
 </body>
 </html>
