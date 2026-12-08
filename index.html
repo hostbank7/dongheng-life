@@ -208,7 +208,7 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 </div></section>
 
 <section id="report" class="alt"><div class="wrap">
-<h2>따뜻한 마음이 실제 지원으로 이어지도록</h2>
+<h2>따뜻한 마음이,<br><span style="color:#8a6a2f">실제 지원으로 이어지도록.</span></h2>
 <div class="status" id="reportBox"></div>
 </div></section>
 
@@ -316,7 +316,7 @@ const CONFIG={
   {tier:"최고급 장례",name:"이터널",price:"430만 원",won:4300000,feat:false,items:["운구차량: 관내 이송 제공","빈소용품: 영좌설치, 품목일체","고인용품: 관, 수의, 용품일체","입관용품: 소렴과 대렴 용품 일체","장의차량: 리무진 및 장의버스 왕복 300km","장지용품: 3중 진공 밀봉함"],verified:true,extra:"계약 시 확정된 금액 외 추가 비용을 요구하지 않습니다(정액제)."},
   {tier:"VIP 장례",name:"VIP 장례",price:"별도문의",won:0,vip:true,feat:true,items:["특별서비스: 국가 행사급 의전 시스템","특별서비스: 전문 경호팀 / 의전팀 배치","운구차량: 관내 이송 제공","빈소용품: 영좌설치, 품목일체","고인용품: 관, 수의, 용품일체","입관용품: 소렴과 대렴 용품 일체","장의차량: 리무진 및 장의버스 무제한","장지용품: 최고급 봉안함"],verified:true,extra:"금액은 상담 후 안내합니다."}],
  steps:[["장례 상담","장례가 발생하면 상담으로 절차와 비용을 안내합니다."],["장례 진행 및 서비스 지원","선택한 상품에 따라 장례 진행을 지원합니다."],["장지 및 봉안시설 선택 상담","제휴가 확정된 시설 중심으로 상담합니다."],["장례 이후 행정 절차 안내","장례 후 필요한 행정 절차를 안내합니다."]],
- report:{ready:false,text:"활동 보고 준비 중입니다. 첫 번째 지원사업을 준비하고 있습니다.",future:["후원금 수입","장례 지원 건수","지원 사용 금액","현물 및 서비스 후원 내역","사업 운영비","잔여 재원","연간 활동 보고서"]},
+ report:{ready:false,text:"첫 번째 지원사업을 준비하고 있습니다.",future:["후원금 수입","장례 지원 건수","지원 사용 금액","현물 및 서비스 후원 내역","사업 운영비","잔여 재원","연간 활동 보고서"]},
  inquiry:["장례 발생 상담","장지 관련 상담","원로 예술인 장례 지원 문의","기업 후원 및 파트너십","기타 문의"],
  faq:[
   ["상조서비스란 무엇인가요?","장례나 혼례 등 큰 경조사가 발생했을 때, 유족이나 당사자를 대신해 전문 인력, 물품, 의전 절차를 패키지로 제공하는 대행 서비스입니다.",1],
@@ -350,7 +350,7 @@ ${p.items.length?`<ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:`<p
 <a class="btn ghost" style="margin-top:auto;text-align:center" href="#contact" data-type="상조">${p.vip?"VIP 상담 문의":"상담 문의"}</a></article>`).join("");
 $("#stepList").innerHTML=CONFIG.steps.map((s,i)=>`<div class="step"><b>${i+1}단계</b><h3 style="font-size:18px;margin-top:6px">${esc(s[0])}</h3><p class="small">${esc(s[1])}</p></div>`).join("");
 const R=CONFIG.report;
-$("#reportBox").innerHTML=`<h3>${esc(R.text)}</h3><p class="small">데이터가 확보되면 아래 항목을 공개합니다. 확보 전에는 임의의 숫자를 표시하지 않습니다.</p><ul class="list">${R.future.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`;
+$("#reportBox").innerHTML=`<h3>${esc(R.text)}</h3><p style="margin:0;color:var(--mute)">후원금 수입부터 지원 내역, 잔여 재원까지 활동 보고서로 공개합니다.</p>`;
 const C=CONFIG.company;
 $("#fInfo").innerHTML=`${esc(C.name)} (${esc(C.biz)})<br>대표이사 ${esc(C.rep)}<br>${esc(C.address)}<br>고객센터(24시간) <a href="tel:${esc(CONFIG.phone.replace(/[^\d+]/g,''))}">${esc(CONFIG.phone)}</a> · 팩스 ${esc(C.fax)}<br>이메일 <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
 const tel=$("#mTel");CONFIG.phone?tel.href="tel:"+CONFIG.phone.replace(/[^\d+]/g,""):(tel.removeAttribute("href"),tel.onclick=()=>{location.hash="#contact"},tel.style.cursor="pointer");
