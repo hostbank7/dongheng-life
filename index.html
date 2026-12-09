@@ -397,12 +397,10 @@ $("#form").addEventListener("submit",e=>{e.preventDefault();
  if(CONFIG.api){send("contact",{name:v.n,phone:v.t,kind:sel.value,message:v.m,website:$("#w").value},$("#res"),e.target,"상담 신청이 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.");return}
  $("#res").innerHTML=`<div class="ok"><p style="margin:0 0 10px">입력 내용을 확인했습니다. 이 사이트에는 접수 서버가 없어 자동 저장되지 않습니다. 아래 버튼으로 이메일을 보내시거나 <b>1688-4012</b>로 전화해 주세요.</p><a class="btn gold" href="mailto:${CONFIG.email}?subject=${encodeURIComponent('[상담 신청] '+sel.value)}&body=${encodeURIComponent('이름: '+v.n+'\n연락처: '+v.t+'\n문의 유형: '+sel.value+'\n문의 내용: '+v.m)}">이메일로 상담 보내기</a></div>`;
 });
-/* 가입 완료: 안내 후 4초 뒤 메인으로 */
-let joinTimer;
+/* 가입 완료: 안내와 홈으로 가기 버튼 */
 function joinDone(){$("#joinForm").hidden=true;
- $("#j-res").innerHTML=`<div class="ok" style="text-align:center;padding:30px 20px"><p style="font-size:21px;font-weight:700;margin:0 0 8px;color:var(--navy)">가입이 완료되었습니다</p><p style="margin:0 0 20px">장례 시 3단 화환을 무료로 보내드립니다.</p><a class="btn" href="#home">홈으로 가기</a><p class="small" style="margin:14px 0 0">잠시 후 메인 화면으로 이동합니다…</p></div>`;
- $("#j-res").scrollIntoView({block:"center"});
- clearTimeout(joinTimer);joinTimer=setTimeout(()=>{if(location.hash==="#join")location.hash="#home"},4000)}
+ $("#j-res").innerHTML=`<div class="ok" style="text-align:center;padding:30px 20px"><p style="font-size:21px;font-weight:700;margin:0 0 8px;color:var(--navy)">가입이 완료되었습니다</p><p style="margin:0 0 20px">장례 시 3단 화환을 무료로 보내드립니다.</p><a class="btn" href="#home">홈으로 가기</a></div>`;
+ $("#j-res").scrollIntoView({block:"center"});}
 /* 페이지 전환: #join = 회원가입 페이지 */
 function route(){const h=location.hash,j=h==="#join",L=h==="#privacy-policy"||h==="#terms";$("#home").hidden=j||L;$("#joinPage").hidden=!j;$("#legalPage").hidden=!L;
  if(j&&$("#joinForm").hidden){$("#joinForm").hidden=false;$("#j-res").innerHTML=""}
