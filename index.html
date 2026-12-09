@@ -262,8 +262,8 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 <div hidden aria-hidden="true"><label for="j-w">웹사이트</label><input id="j-w" tabindex="-1" autocomplete="off"></div>
 <div><label style="font-weight:400"><input type="checkbox" id="j-c" style="width:auto;margin-right:8px">개인정보 수집 및 이용에 동의합니다. (이름, 연락처, 이메일 / 회원 관리 및 혜택 제공 목적) <a href="#privacy-policy">자세히</a></label><div class="err" id="e-j-c"></div></div>
 <button class="btn gold" type="submit" style="justify-self:start">무료 회원가입</button>
-<div id="j-res" role="status"></div>
-</form></div></section></main>
+</form>
+<div id="j-res" role="status" style="margin-top:16px"></div></div></section></main>
 
 <main id="legalPage" class="legal" hidden><section><div class="wrap" style="max-width:760px">
 <p><a href="#home">← 홈으로</a></p>
@@ -385,8 +385,8 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-type]");if
 /* 접수 서버로 보내기 */
 async function send(type,data,box,form,okMsg){const btn=form.querySelector("button[type=submit]");btn.disabled=true;box.innerHTML='<p class="small">보내는 중입니다…</p>';
  try{const r=await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type,...data})});const j=await r.json();if(!j.ok)throw new Error(j.error);
-  form.reset();box.innerHTML=`<p class="ok">${esc(okMsg)}</p>`}
- catch(err){box.innerHTML=`<p class="ok" style="background:#fdecec;border-color:#e3a5a5">접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 <b>${esc(CONFIG.phone)}</b>로 전화해 주세요.</p>`}
+  form.reset();box.innerHTML=`<p class="ok">${esc(okMsg)}</p>`;return true}
+ catch(err){box.innerHTML=`<p class="ok" style="background:#fdecec;border-color:#e3a5a5">접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 <b>${esc(CONFIG.phone)}</b>로 전화해 주세요.</p>`;return false}
  finally{btn.disabled=false}}
 if(CONFIG.api)document.querySelectorAll("#contact .demo,#joinPage .demo").forEach(d=>d.hidden=true);
 $("#form").addEventListener("submit",e=>{e.preventDefault();
@@ -397,8 +397,15 @@ $("#form").addEventListener("submit",e=>{e.preventDefault();
  if(CONFIG.api){send("contact",{name:v.n,phone:v.t,kind:sel.value,message:v.m,website:$("#w").value},$("#res"),e.target,"상담 신청이 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.");return}
  $("#res").innerHTML=`<div class="ok"><p style="margin:0 0 10px">입력 내용을 확인했습니다. 이 사이트에는 접수 서버가 없어 자동 저장되지 않습니다. 아래 버튼으로 이메일을 보내시거나 <b>1688-4012</b>로 전화해 주세요.</p><a class="btn gold" href="mailto:${CONFIG.email}?subject=${encodeURIComponent('[상담 신청] '+sel.value)}&body=${encodeURIComponent('이름: '+v.n+'\n연락처: '+v.t+'\n문의 유형: '+sel.value+'\n문의 내용: '+v.m)}">이메일로 상담 보내기</a></div>`;
 });
+/* 가입 완료: 안내 후 4초 뒤 메인으로 */
+let joinTimer;
+function joinDone(){$("#joinForm").hidden=true;
+ $("#j-res").innerHTML=`<div class="ok" style="text-align:center;padding:30px 20px"><p style="font-size:21px;font-weight:700;margin:0 0 8px;color:var(--navy)">가입이 완료되었습니다</p><p style="margin:0 0 20px">장례 시 3단 화환을 무료로 보내드립니다.</p><a class="btn" href="#home">홈으로 가기</a><p class="small" style="margin:14px 0 0">잠시 후 메인 화면으로 이동합니다…</p></div>`;
+ $("#j-res").scrollIntoView({block:"center"});
+ clearTimeout(joinTimer);joinTimer=setTimeout(()=>{if(location.hash==="#join")location.hash="#home"},4000)}
 /* 페이지 전환: #join = 회원가입 페이지 */
 function route(){const h=location.hash,j=h==="#join",L=h==="#privacy-policy"||h==="#terms";$("#home").hidden=j||L;$("#joinPage").hidden=!j;$("#legalPage").hidden=!L;
+ if(j&&$("#joinForm").hidden){$("#joinForm").hidden=false;$("#j-res").innerHTML=""}
  if(L){$("#pp").hidden=h!=="#privacy-policy";$("#tm").hidden=h!=="#terms"}
  if(j||L){window.scrollTo(0,0);return}
  if(!h||h==="#home"){window.scrollTo(0,0);return}
@@ -409,7 +416,7 @@ $("#joinForm").addEventListener("submit",e=>{e.preventDefault();
  const er={n:v.n?"":"이름을 입력해 주세요.",t:/^[0-9+\-\s()]{8,16}$/.test(v.t)?"":"연락처를 8자리 이상 숫자로 입력해 주세요.",e:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e)?"":"이메일 형식을 확인해 주세요.",c:v.c?"":"개인정보 수집 및 이용에 동의해 주세요."};
  let first=null;for(const k in er){$("#e-j-"+k).textContent=er[k];if(er[k]&&!first)first=k}
  if(first){$("#j-"+first).focus();$("#j-res").innerHTML="";return}
- if(CONFIG.api){send("join",{name:v.n,phone:v.t,email:v.e,website:$("#j-w").value},$("#j-res"),e.target,"무료 회원가입이 완료되었습니다. 장례 시 3단 화환 혜택을 받으실 수 있습니다.");return}
+ if(CONFIG.api){send("join",{name:v.n,phone:v.t,email:v.e,website:$("#j-w").value},$("#j-res"),e.target,"무료 회원가입이 완료되었습니다.").then(ok=>{if(ok)joinDone()});return}
  $("#j-res").innerHTML=`<p class="ok">입력 형식은 정상입니다. 단, 데모 폼이므로 <b>가입이 완료되지 않았고 정보도 저장되지 않았습니다.</b> 회원 DB와 인증 연동 후 실제 가입이 가능합니다.</p>`;
 });
 </script>
