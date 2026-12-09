@@ -57,6 +57,8 @@ input[type=password],input[type=search],textarea,select{width:100%;padding:10px 
 .badge.신규{background:var(--new)}.badge.연락중{background:var(--doing)}.badge.처리완료{background:var(--done)}
 .who{font-weight:700;font-size:16px}
 .who a{color:var(--navy);font-weight:500;font-size:15px;margin-left:8px}
+.type{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--navy);padding:1px 8px;margin-right:6px;border-radius:2px}
+.type.join{background:#7a5f27}
 .kind{display:inline-block;font-size:13px;color:#7a5f27;background:#f1e6cb;padding:1px 8px;margin:6px 0 2px}
 .body{white-space:pre-wrap;margin-top:6px;color:#33363c}
 .side{display:grid;gap:8px}
@@ -105,7 +107,8 @@ input[type=password],input[type=search],textarea,select{width:100%;padding:10px 
    <div class="stat"><b id="sToday">0</b><span>오늘 들어온 접수</span></div>
   </div>
   <div class="tabs" role="tablist">
-   <button class="tab" role="tab" data-t="contact" aria-selected="true">상담 신청<span class="n" id="nContact" hidden></span></button>
+   <button class="tab" role="tab" data-t="all" aria-selected="true">전체 내역<span class="n" id="nAll" hidden></span></button>
+   <button class="tab" role="tab" data-t="contact" aria-selected="false">상담 신청<span class="n" id="nContact" hidden></span></button>
    <button class="tab" role="tab" data-t="join" aria-selected="false">무료 회원가입<span class="n" id="nJoin" hidden></span></button>
   </div>
   <div class="tools">
@@ -123,7 +126,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxCBntCwxoBtiHirWQABD_j
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ERR = {wrong_password:"비밀번호가 맞지 않습니다.", locked:"비밀번호를 여러 번 틀려 10분간 잠겼습니다. 잠시 후 다시 시도해 주세요.", no_password:"접수 서버에 관리자 비밀번호가 아직 설정되지 않았습니다. (setup 함수 실행 필요)"};
-let KEY = "", DATA = {join:[], contact:[]}, TAB = "contact", STAT = ["신규","연락중","처리완료"];
+let KEY = "", DATA = {join:[], contact:[], all:[]}, TAB = "all", STAT = ["신규","연락중","처리완료"];
 
 try { KEY = sessionStorage.getItem("adh_key") || ""; } catch (e) {}
 
@@ -136,7 +139,7 @@ async function api(body) {
 async function load() {
   const res = await api({action:"list"});
   if (!res.ok) throw new Error(ERR[res.error] || ("오류: " + res.error));
-  DATA = {join: res.join || [], contact: res.contact || []};
+  DATA = {join: (res.join || []).map(r => ({...r, _t:"join"})), contact: (res.contact || []).map(r => ({...r, _t:"contact"}))};
   if (res.statuses) STAT = res.statuses;
   render();
 }
@@ -159,7 +162,7 @@ $("#loginForm").addEventListener("submit", async e => {
   } finally { $("#loginBtn").disabled = false; }
 });
 
-$("#logout").onclick = () => { KEY = ""; try { sessionStorage.removeItem("adh_key"); } catch (e) {} DATA = {join:[], contact:[]}; showApp(false); $("#pw").focus(); };
+$("#logout").onclick = () => { KEY = ""; try { sessionStorage.removeItem("adh_key"); } catch (e) {} DATA = {join:[], contact:[], all:[]}; showApp(false); $("#pw").focus(); };
 $("#refresh").onclick = async () => { $("#refresh").disabled = true; try { await load(); } catch (err) { alert(err.message); } finally { $("#refresh").disabled = false; } };
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => { TAB = b.dataset.t; document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b)); render(); });
 $("#q").oninput = render; $("#fs").onchange = render;
@@ -171,7 +174,8 @@ function render() {
   $("#sContact").textContent = DATA.contact.length;
   $("#sNew").textContent = all.filter(r => r["상태"] === "신규").length;
   $("#sToday").textContent = all.filter(r => String(r["접수일시"]).startsWith(today)).length;
-  for (const [t, id] of [["join","#nJoin"],["contact","#nContact"]]) {
+  DATA.all = [...DATA.join, ...DATA.contact].sort((a, b) => String(b["접수일시"]).localeCompare(String(a["접수일시"])));
+  for (const [t, id] of [["all","#nAll"],["join","#nJoin"],["contact","#nContact"]]) {
     const n = DATA[t].filter(r => r["상태"] === "신규").length; $(id).hidden = !n; $(id).textContent = n;
   }
   const q = $("#q").value.trim().toLowerCase(), fs = $("#fs").value;
@@ -179,10 +183,11 @@ function render() {
   if (!rows.length) { $("#list").innerHTML = `<div class="empty">${DATA[TAB].length ? "조건에 맞는 접수가 없습니다." : "아직 접수된 내역이 없습니다."}</div>`; return; }
   $("#list").innerHTML = rows.map(r => {
     const s = r["상태"] || "신규", tel = String(r["연락처"]).replace(/[^\d+]/g, "");
-    const main = TAB === "join"
-      ? `<div class="who">${esc(r["이름"])}<a href="tel:${esc(tel)}">${esc(r["연락처"])}</a></div>${r["이메일"] ? `<div><a href="mailto:${esc(r["이메일"])}">${esc(r["이메일"])}</a></div>` : ""}`
-      : `<div class="who">${esc(r["이름"])}<a href="tel:${esc(tel)}">${esc(r["연락처"])}</a></div><span class="kind">${esc(r["문의유형"])}</span><div class="body">${esc(r["문의내용"])}</div>`;
-    return `<article class="item" data-s="${esc(s)}" data-row="${r.row}">
+    const tag = TAB === "all" ? `<span class="type ${r._t}">${r._t === "join" ? "회원가입" : "상담 신청"}</span>` : "";
+    const main = r._t === "join"
+      ? `<div class="who">${tag}${esc(r["이름"])}<a href="tel:${esc(tel)}">${esc(r["연락처"])}</a></div>${r["이메일"] ? `<div><a href="mailto:${esc(r["이메일"])}">${esc(r["이메일"])}</a></div>` : ""}`
+      : `<div class="who">${tag}${esc(r["이름"])}<a href="tel:${esc(tel)}">${esc(r["연락처"])}</a></div><span class="kind">${esc(r["문의유형"])}</span><div class="body">${esc(r["문의내용"])}</div>`;
+    return `<article class="item" data-s="${esc(s)}" data-row="${r.row}" data-t="${r._t}">
       <div><div class="when">${esc(r["접수일시"])}</div><span class="badge ${esc(s)}">${esc(s)}</span></div>
       <div>${main}</div>
       <div class="side">
@@ -196,12 +201,12 @@ function render() {
 $("#list").addEventListener("change", async e => {
   const el = e.target.closest("[data-k]"); if (!el) return;
   const item = el.closest(".item"), row = Number(item.dataset.row), saved = item.querySelector(".saved");
-  const k = el.dataset.k, val = el.value;
+  const k = el.dataset.k, val = el.value, t = item.dataset.t;
   saved.style.color = ""; saved.textContent = "저장 중…";
   try {
-    const res = await api({action:"update", type: TAB, row, [k]: val});
+    const res = await api({action:"update", type: t, row, [k]: val});
     if (!res.ok) throw new Error(ERR[res.error] || res.error);
-    const rec = DATA[TAB].find(r => r.row === row); if (rec) rec[k === "status" ? "상태" : "메모"] = val;
+    const rec = DATA[t].find(r => r.row === row); if (rec) rec[k === "status" ? "상태" : "메모"] = val;
     saved.textContent = "저장됨";
     if (k === "status") { item.dataset.s = val; const b = item.querySelector(".badge"); b.className = "badge " + val; b.textContent = val; render(); }
   } catch (err) { saved.style.color = "#9b1c1c"; saved.textContent = "저장 실패: " + err.message; }
@@ -209,12 +214,15 @@ $("#list").addEventListener("change", async e => {
 
 $("#csv").onclick = () => {
   const rows = DATA[TAB]; if (!rows.length) { alert("받을 내역이 없습니다."); return; }
-  const cols = Object.keys(rows[0]).filter(c => c !== "row");
+  const cols = TAB === "all"
+    ? ["구분","접수일시","이름","연락처","이메일","문의유형","문의내용","상태","메모"]
+    : Object.keys(rows[0]).filter(c => c !== "row" && c !== "_t");
+  const val = (r, c) => c === "구분" ? (r._t === "join" ? "회원가입" : "상담 신청") : r[c];
   const cell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
-  const csv = "﻿" + [cols.map(cell).join(","), ...rows.map(r => cols.map(c => cell(r[c])).join(","))].join("\r\n");
+  const csv = "﻿" + [cols.map(cell).join(","), ...rows.map(r => cols.map(c => cell(val(r, c))).join(","))].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
-  a.download = (TAB === "join" ? "회원가입" : "상담신청") + "_" + new Date().toLocaleDateString("sv-SE", {timeZone:"Asia/Seoul"}) + ".csv";
+  a.download = ({all:"전체내역", join:"회원가입", contact:"상담신청"}[TAB]) + "_" + new Date().toLocaleDateString("sv-SE", {timeZone:"Asia/Seoul"}) + ".csv";
   a.click(); URL.revokeObjectURL(a.href);
 };
 
