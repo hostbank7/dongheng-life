@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 | 문화예술인동행라이프</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f7f2e8;--paper:#fffdf8;--ink:#23262b;--navy:#14213a;--gold:#b08d4e;--line:#ddd3bf;--mute:#5d6068;--new:#b4442f;--doing:#9a6b12;--done:#2f7a4a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 15px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--navy);color:#fff}
+.bar{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Noto Serif KR",serif;font-weight:600;font-size:17px}
+.brand small{display:block;font:500 12px/1.3 inherit;color:#c9b27f;letter-spacing:.06em}
+.bar .sp{flex:1}
+.hbtn{background:transparent;color:#fff;border:1px solid #6b7a9c;padding:7px 14px;border-radius:2px;cursor:pointer;font-size:14px}
+.hbtn:hover{border-color:#c9b27f}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.card{background:var(--paper);border:1px solid var(--line);padding:28px}
+.login{max-width:400px;margin:60px auto}
+.login h1{font-family:"Noto Serif KR",serif;font-size:22px;margin:0 0 6px;color:var(--navy)}
+.login p{color:var(--mute);margin:0 0 20px}
+label{display:block;font-weight:500;margin-bottom:6px}
+input[type=password],input[type=search],textarea,select{width:100%;padding:10px 12px;border:1px solid #bfb49b;background:#fff;border-radius:2px}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:1px solid var(--navy);padding:11px 20px;border-radius:2px;cursor:pointer;font-weight:500}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1608}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:14px;font-size:14px;min-height:1.4em}
+.msg.err{color:#9b1c1c}
+.setup{background:#fff3d6;border:1px solid #e0c27a;padding:16px 18px;margin-bottom:20px}
+.setup code{background:#fff;padding:1px 5px;border:1px solid #e0c27a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{background:var(--paper);border:1px solid var(--line);padding:14px 16px}
+.stat b{display:block;font-family:"Noto Serif KR",serif;font-size:26px;color:var(--navy);line-height:1.2}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.alert b{color:var(--new)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);margin-bottom:16px}
+.tab{background:none;border:0;padding:10px 18px;cursor:pointer;font-weight:500;color:var(--mute);border-radius:2px 2px 0 0}
+.tab[aria-selected=true]{background:var(--navy);color:#fff}
+.tab .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--new);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tools input[type=search]{flex:1 1 220px;width:auto}
+.tools select{width:auto}
+.list{display:grid;gap:10px}
+.item{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);padding:16px 18px;display:grid;grid-template-columns:150px 1fr 230px;gap:16px;align-items:start}
+.item[data-s="신규"]{border-left-color:var(--new)}
+.item[data-s="연락중"]{border-left-color:var(--doing)}
+.item[data-s="처리완료"]{border-left-color:var(--done);opacity:.8}
+.when{font-size:13px;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:2px;margin-top:6px;color:#fff}
+.badge.신규{background:var(--new)}.badge.연락중{background:var(--doing)}.badge.처리완료{background:var(--done)}
+.who{font-weight:700;font-size:16px}
+.who a{color:var(--navy);font-weight:500;font-size:15px;margin-left:8px}
+.kind{display:inline-block;font-size:13px;color:#7a5f27;background:#f1e6cb;padding:1px 8px;margin:6px 0 2px}
+.body{white-space:pre-wrap;margin-top:6px;color:#33363c}
+.side{display:grid;gap:8px}
+.side textarea{min-height:60px;font-size:14px;resize:vertical}
+.saved{font-size:12px;color:var(--done);min-height:1em}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+@media(max-width:820px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .item{grid-template-columns:1fr;gap:10px}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <div class="brand">문화예술인동행라이프<small>관리자 페이지</small></div>
+ <span class="sp"></span>
+ <button class="hbtn" id="refresh" hidden>새로고침</button>
+ <button class="hbtn" id="csv" hidden>엑셀(CSV) 받기</button>
+ <button class="hbtn" id="logout" hidden>로그아웃</button>
+</div></header>
+
+<main>
+ <div class="setup" id="setupNote" hidden>
+  <b>아직 접수 서버가 연결되지 않았습니다.</b><br>
+  구글 시트에 접수 서버를 설치한 뒤, 받은 웹 앱 주소를 이 페이지와 홈페이지의 <code>API_URL</code>에 넣어야 합니다.
+  설치 방법은 저장소의 <code>apps-script/설치방법.md</code>를 보세요.
+ </div>
+
+ <section class="card login" id="loginBox">
+  <h1>관리자 로그인</h1>
+  <p>회원가입과 상담 신청 내역을 확인합니다.</p>
+  <form id="loginForm">
+   <label for="pw">관리자 비밀번호</label>
+   <input type="password" id="pw" autocomplete="current-password" required>
+   <div style="margin-top:16px"><button class="btn" id="loginBtn">로그인</button></div>
+   <div class="msg" id="loginMsg" role="status"></div>
+  </form>
+ </section>
+
+ <section id="app" hidden>
+  <div class="stats">
+   <div class="stat"><b id="sJoin">0</b><span>전체 회원가입</span></div>
+   <div class="stat"><b id="sContact">0</b><span>전체 상담 신청</span></div>
+   <div class="stat alert"><b id="sNew">0</b><span>확인 안 한 신규 접수</span></div>
+   <div class="stat"><b id="sToday">0</b><span>오늘 들어온 접수</span></div>
+  </div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" data-t="contact" aria-selected="true">상담 신청<span class="n" id="nContact" hidden></span></button>
+   <button class="tab" role="tab" data-t="join" aria-selected="false">무료 회원가입<span class="n" id="nJoin" hidden></span></button>
+  </div>
+  <div class="tools">
+   <input type="search" id="q" placeholder="이름, 연락처, 이메일, 내용으로 찾기" aria-label="검색">
+   <select id="fs" aria-label="상태로 거르기"><option value="">모든 상태</option><option>신규</option><option>연락중</option><option>처리완료</option></select>
+  </div>
+  <div class="list" id="list"></div>
+ </section>
+</main>
+
+<script>
+/* ▼ 구글 앱스 스크립트를 웹 앱으로 배포한 뒤 받은 주소를 넣으세요 (홈페이지 index.html 의 CONFIG.api 와 같은 주소) */
+const API_URL = "";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ERR = {wrong_password:"비밀번호가 맞지 않습니다.", locked:"비밀번호를 여러 번 틀려 10분간 잠겼습니다. 잠시 후 다시 시도해 주세요.", no_password:"접수 서버에 관리자 비밀번호가 아직 설정되지 않았습니다. (setup 함수 실행 필요)"};
+let KEY = "", DATA = {join:[], contact:[]}, TAB = "contact", STAT = ["신규","연락중","처리완료"];
+
+try { KEY = sessionStorage.getItem("adh_key") || ""; } catch (e) {}
+
+async function api(body) {
+  const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({...body, key: KEY})});
+  if (!r.ok) throw new Error("서버 응답 오류 (" + r.status + ")");
+  return r.json();
+}
+
+async function load() {
+  const res = await api({action:"list"});
+  if (!res.ok) throw new Error(ERR[res.error] || ("오류: " + res.error));
+  DATA = {join: res.join || [], contact: res.contact || []};
+  if (res.statuses) STAT = res.statuses;
+  render();
+}
+
+function showApp(on) {
+  $("#loginBox").hidden = on; $("#app").hidden = !on;
+  ["#refresh","#csv","#logout"].forEach(s => $(s).hidden = !on);
+}
+
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!API_URL) { $("#loginMsg").className = "msg err"; $("#loginMsg").textContent = "접수 서버 주소(API_URL)가 아직 비어 있습니다."; return; }
+  KEY = $("#pw").value; $("#loginBtn").disabled = true; $("#loginMsg").className = "msg"; $("#loginMsg").textContent = "확인 중…";
+  try {
+    await load();
+    try { sessionStorage.setItem("adh_key", KEY); } catch (e) {}
+    $("#pw").value = ""; $("#loginMsg").textContent = ""; showApp(true);
+  } catch (err) {
+    KEY = ""; $("#loginMsg").className = "msg err"; $("#loginMsg").textContent = err.message === "Failed to fetch" ? "접수 서버에 연결하지 못했습니다. 주소와 배포 설정을 확인해 주세요." : err.message;
+  } finally { $("#loginBtn").disabled = false; }
+});
+
+$("#logout").onclick = () => { KEY = ""; try { sessionStorage.removeItem("adh_key"); } catch (e) {} DATA = {join:[], contact:[]}; showApp(false); $("#pw").focus(); };
+$("#refresh").onclick = async () => { $("#refresh").disabled = true; try { await load(); } catch (err) { alert(err.message); } finally { $("#refresh").disabled = false; } };
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => { TAB = b.dataset.t; document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b)); render(); });
+$("#q").oninput = render; $("#fs").onchange = render;
+
+function render() {
+  const all = [...DATA.join, ...DATA.contact];
+  const today = new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Seoul"});
+  $("#sJoin").textContent = DATA.join.length;
+  $("#sContact").textContent = DATA.contact.length;
+  $("#sNew").textContent = all.filter(r => r["상태"] === "신규").length;
+  $("#sToday").textContent = all.filter(r => String(r["접수일시"]).startsWith(today)).length;
+  for (const [t, id] of [["join","#nJoin"],["contact","#nContact"]]) {
+    const n = DATA[t].filter(r => r["상태"] === "신규").length; $(id).hidden = !n; $(id).textContent = n;
+  }
+  const q = $("#q").value.trim().toLowerCase(), fs = $("#fs").value;
+  const rows = DATA[TAB].filter(r => (!fs || r["상태"] === fs) && (!q || Object.values(r).join(" ").toLowerCase().includes(q)));
+  if (!rows.length) { $("#list").innerHTML = `<div class="empty">${DATA[TAB].length ? "조건에 맞는 접수가 없습니다." : "아직 접수된 내역이 없습니다."}</div>`; return; }
+  $("#list").innerHTML = rows.map(r => {
+    const s = r["상태"] || "신규", tel = String(r["연락처"]).replace(/[^\d+]/g, "");
+    const main = TAB === "join"
+      ? `<div class="who">${esc(r["이름"])}<a href="tel:${esc(tel)}">${esc(r["연락처"])}</a></div>${r["이메일"] ? `<div><a href="mailto:${esc(r["이메일"])}">${esc(r["이메일"])}</a></div>` : ""}`
+      : `<div class="who">${esc(r["이름"])}<a href="tel:${esc(tel)}">${esc(r["연락처"])}</a></div><span class="kind">${esc(r["문의유형"])}</span><div class="body">${esc(r["문의내용"])}</div>`;
+    return `<article class="item" data-s="${esc(s)}" data-row="${r.row}">
+      <div><div class="when">${esc(r["접수일시"])}</div><span class="badge ${esc(s)}">${esc(s)}</span></div>
+      <div>${main}</div>
+      <div class="side">
+        <select data-k="status" aria-label="처리 상태">${STAT.map(x => `<option${x === s ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>
+        <textarea data-k="memo" placeholder="메모 (예: 12/9 통화 완료)" aria-label="메모">${esc(r["메모"])}</textarea>
+        <div class="saved" role="status"></div>
+      </div></article>`;
+  }).join("");
+}
+
+$("#list").addEventListener("change", async e => {
+  const el = e.target.closest("[data-k]"); if (!el) return;
+  const item = el.closest(".item"), row = Number(item.dataset.row), saved = item.querySelector(".saved");
+  const k = el.dataset.k, val = el.value;
+  saved.style.color = ""; saved.textContent = "저장 중…";
+  try {
+    const res = await api({action:"update", type: TAB, row, [k]: val});
+    if (!res.ok) throw new Error(ERR[res.error] || res.error);
+    const rec = DATA[TAB].find(r => r.row === row); if (rec) rec[k === "status" ? "상태" : "메모"] = val;
+    saved.textContent = "저장됨";
+    if (k === "status") { item.dataset.s = val; const b = item.querySelector(".badge"); b.className = "badge " + val; b.textContent = val; render(); }
+  } catch (err) { saved.style.color = "#9b1c1c"; saved.textContent = "저장 실패: " + err.message; }
+});
+
+$("#csv").onclick = () => {
+  const rows = DATA[TAB]; if (!rows.length) { alert("받을 내역이 없습니다."); return; }
+  const cols = Object.keys(rows[0]).filter(c => c !== "row");
+  const cell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const csv = "﻿" + [cols.map(cell).join(","), ...rows.map(r => cols.map(c => cell(r[c])).join(","))].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  a.download = (TAB === "join" ? "회원가입" : "상담신청") + "_" + new Date().toLocaleDateString("sv-SE", {timeZone:"Asia/Seoul"}) + ".csv";
+  a.click(); URL.revokeObjectURL(a.href);
+};
+
+$("#setupNote").hidden = !!API_URL;
+if (KEY && API_URL) load().then(() => showApp(true)).catch(() => { KEY = ""; try { sessionStorage.removeItem("adh_key"); } catch (e) {} });
+</script>
+</body>
+</html>

@@ -240,6 +240,7 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 <div><label for="n">이름</label><input id="n" autocomplete="name" required><div class="err" id="e-n"></div></div>
 <div><label for="t">연락처</label><input id="t" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000" required><div class="err" id="e-t"></div></div>
 <div><label for="k">문의 유형</label><select id="k"></select></div>
+<div hidden aria-hidden="true"><label for="w">웹사이트</label><input id="w" tabindex="-1" autocomplete="off"></div>
 <div><label for="m">문의 내용</label><textarea id="m" rows="5"></textarea><div class="err" id="e-m"></div></div>
 <div><label style="font-weight:400"><input type="checkbox" id="c" style="width:auto;margin-right:8px">개인정보 수집 및 이용에 동의합니다. (이름, 연락처, 문의 내용 / 상담 응대 목적) <a href="#privacy-policy">자세히</a></label><div class="err" id="e-c"></div></div>
 <button class="btn gold" type="submit" style="justify-self:start">상담 신청하기</button>
@@ -258,8 +259,7 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 <div><label for="j-n">이름</label><input id="j-n" autocomplete="name"><div class="err" id="e-j-n"></div></div>
 <div><label for="j-t">연락처</label><input id="j-t" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000"><div class="err" id="e-j-t"></div></div>
 <div><label for="j-e">이메일</label><input id="j-e" type="email" autocomplete="email"><div class="err" id="e-j-e"></div></div>
-<div><label for="j-p">비밀번호 (8자 이상)</label><input id="j-p" type="password" autocomplete="new-password"><div class="err" id="e-j-p"></div></div>
-<div><label for="j-p2">비밀번호 확인</label><input id="j-p2" type="password" autocomplete="new-password"><div class="err" id="e-j-p2"></div></div>
+<div hidden aria-hidden="true"><label for="j-w">웹사이트</label><input id="j-w" tabindex="-1" autocomplete="off"></div>
 <div><label style="font-weight:400"><input type="checkbox" id="j-c" style="width:auto;margin-right:8px">개인정보 수집 및 이용에 동의합니다. (이름, 연락처, 이메일 / 회원 관리 및 혜택 제공 목적) <a href="#privacy-policy">자세히</a></label><div class="err" id="e-j-c"></div></div>
 <button class="btn gold" type="submit" style="justify-self:start">무료 회원가입</button>
 <div id="j-res" role="status"></div>
@@ -322,6 +322,7 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 <script>
 /* ===== 관리자 수정 영역: 콘텐츠는 아래 CONFIG 값만 바꾸면 됩니다 ===== */
 const CONFIG={
+ api:"",                       // 접수 서버(구글 앱스 스크립트 웹 앱) 주소. 비어 있으면 이메일 보내기 방식으로 동작
  phone:"1688-4012",            // 예: "02-000-0000" (비어 있으면 자리표시자 표시)
  email:"adhlife70@gmail.com",            // 예: "help@example.com"
  company:{name:"(주)고호랩스",rep:"고용호, 정한용 공동대표이사",address:"서울특별시 서초구 마방로6길 8-19 (양재동) 한림빌딩 5층",biz:"사업자등록번호 686-88-02794",fax:"050-4369-6576"},  // 등록 자료 확인 후 입력
@@ -372,11 +373,19 @@ $("#faqList").innerHTML=CONFIG.faq.map(([q,a,ok])=>`<details><summary>${esc(q)}<
 const sel=$("#k");sel.innerHTML=CONFIG.inquiry.map(o=>`<option>${esc(o)}</option>`).join("");
 const map={상조:4,지원:2,추천:2,후원:3,기업:3};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-type]");if(a)sel.selectedIndex=map[a.dataset.type]??0});
+/* 접수 서버로 보내기 */
+async function send(type,data,box,form,okMsg){const btn=form.querySelector("button[type=submit]");btn.disabled=true;box.innerHTML='<p class="small">보내는 중입니다…</p>';
+ try{const r=await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type,...data})});const j=await r.json();if(!j.ok)throw new Error(j.error);
+  form.reset();box.innerHTML=`<p class="ok">${esc(okMsg)}</p>`}
+ catch(err){box.innerHTML=`<p class="ok" style="background:#fdecec;border-color:#e3a5a5">접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 <b>${esc(CONFIG.phone)}</b>로 전화해 주세요.</p>`}
+ finally{btn.disabled=false}}
+if(CONFIG.api)document.querySelectorAll("#contact .demo,#joinPage .demo").forEach(d=>d.hidden=true);
 $("#form").addEventListener("submit",e=>{e.preventDefault();
  const v={n:$("#n").value.trim(),t:$("#t").value.trim(),m:$("#m").value.trim(),c:$("#c").checked};
  const er={n:v.n?"":"이름을 입력해 주세요.",t:/^[0-9+\-\s()]{8,16}$/.test(v.t)?"":"연락처를 8자리 이상 숫자로 입력해 주세요.",m:v.m.length>=5?"":"문의 내용을 5자 이상 입력해 주세요.",c:v.c?"":"개인정보 수집 및 이용에 동의해 주세요."};
  let first=null;for(const k in er){$("#e-"+k).textContent=er[k];if(er[k]&&!first)first=k}
  if(first){$(first==="c"?"#c":"#"+first).focus();$("#res").innerHTML="";return}
+ if(CONFIG.api){send("contact",{name:v.n,phone:v.t,kind:sel.value,message:v.m,website:$("#w").value},$("#res"),e.target,"상담 신청이 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.");return}
  $("#res").innerHTML=`<div class="ok"><p style="margin:0 0 10px">입력 내용을 확인했습니다. 이 사이트에는 접수 서버가 없어 자동 저장되지 않습니다. 아래 버튼으로 이메일을 보내시거나 <b>1688-4012</b>로 전화해 주세요.</p><a class="btn gold" href="mailto:${CONFIG.email}?subject=${encodeURIComponent('[상담 신청] '+sel.value)}&body=${encodeURIComponent('이름: '+v.n+'\n연락처: '+v.t+'\n문의 유형: '+sel.value+'\n문의 내용: '+v.m)}">이메일로 상담 보내기</a></div>`;
 });
 /* 페이지 전환: #join = 회원가입 페이지 */
@@ -387,10 +396,11 @@ function route(){const h=location.hash,j=h==="#join",L=h==="#privacy-policy"||h=
  requestAnimationFrame(()=>{const t=document.querySelector(h);t&&t.scrollIntoView()})}
 addEventListener("hashchange",route);route();
 $("#joinForm").addEventListener("submit",e=>{e.preventDefault();
- const v={n:$("#j-n").value.trim(),t:$("#j-t").value.trim(),e:$("#j-e").value.trim(),p:$("#j-p").value,p2:$("#j-p2").value,c:$("#j-c").checked};
- const er={n:v.n?"":"이름을 입력해 주세요.",t:/^[0-9+\-\s()]{8,16}$/.test(v.t)?"":"연락처를 8자리 이상 숫자로 입력해 주세요.",e:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e)?"":"이메일 형식을 확인해 주세요.",p:v.p.length>=8?"":"비밀번호는 8자 이상이어야 합니다.",p2:v.p2&&v.p2===v.p?"":"비밀번호가 일치하지 않습니다.",c:v.c?"":"개인정보 수집 및 이용에 동의해 주세요."};
+ const v={n:$("#j-n").value.trim(),t:$("#j-t").value.trim(),e:$("#j-e").value.trim(),c:$("#j-c").checked};
+ const er={n:v.n?"":"이름을 입력해 주세요.",t:/^[0-9+\-\s()]{8,16}$/.test(v.t)?"":"연락처를 8자리 이상 숫자로 입력해 주세요.",e:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e)?"":"이메일 형식을 확인해 주세요.",c:v.c?"":"개인정보 수집 및 이용에 동의해 주세요."};
  let first=null;for(const k in er){$("#e-j-"+k).textContent=er[k];if(er[k]&&!first)first=k}
  if(first){$("#j-"+first).focus();$("#j-res").innerHTML="";return}
+ if(CONFIG.api){send("join",{name:v.n,phone:v.t,email:v.e,website:$("#j-w").value},$("#j-res"),e.target,"무료 회원가입이 완료되었습니다. 장례 시 3단 화환 혜택을 받으실 수 있습니다.");return}
  $("#j-res").innerHTML=`<p class="ok">입력 형식은 정상입니다. 단, 데모 폼이므로 <b>가입이 완료되지 않았고 정보도 저장되지 않았습니다.</b> 회원 DB와 인증 연동 후 실제 가입이 가능합니다.</p>`;
 });
 </script>
