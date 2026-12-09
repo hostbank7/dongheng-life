@@ -411,6 +411,8 @@ function route(){const h=location.hash,j=h==="#join",L=h==="#privacy-policy"||h=
  if(!h||h==="#home"){window.scrollTo(0,0);return}
  requestAnimationFrame(()=>{const t=document.querySelector(h);t&&t.scrollIntoView()})}
 addEventListener("hashchange",route);route();
+/* 새로고침·뒤로가기 때 브라우저가 이전 입력값을 되살리지 않도록 비움 */
+addEventListener("pageshow",()=>{["#form","#joinForm"].forEach(f=>{const el=$(f);if(el){el.reset();el.hidden=false}});$("#res").innerHTML="";$("#j-res").innerHTML=""});
 $("#joinForm").addEventListener("submit",e=>{e.preventDefault();
  const v={n:$("#j-n").value.trim(),t:$("#j-t").value.trim(),e:$("#j-e").value.trim(),c:$("#j-c").checked};
  const er={n:v.n?"":"이름을 입력해 주세요.",t:/^[0-9+\-\s()]{8,16}$/.test(v.t)?"":"연락처를 8자리 이상 숫자로 입력해 주세요.",e:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e)?"":"이메일 형식을 확인해 주세요.",c:v.c?"":"개인정보 수집 및 이용에 동의해 주세요."};
