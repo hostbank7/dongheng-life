@@ -213,6 +213,30 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 <div class="row"><a class="btn gold" href="#contact" data-type="지원">장례 지원사업 알아보기</a><a class="btn ghost" style="color:#fff;border-color:#c9b27f" href="#contact" data-type="추천">지원 대상 추천 문의</a><a class="btn ghost" style="color:#fff;border-color:#c9b27f" href="#contact" data-type="후원">공익사업 협력 문의</a></div>
 </div></section>
 
+<section id="alliance" class="alt"><div class="wrap">
+<p class="eyebrow-al">동행 파트너 협약</p>
+<h2>함께하는 기업·단체에,<br><span style="color:#8a6a2f">예우와 나눔을 함께 드립니다.</span></h2>
+<p class="lead">기업·단체가 문화예술인동행라이프와 협약을 맺으면, 임직원과 회원의 장례에 예를 다하고 <br class="pc">그 이름으로 원로 예술인의 마지막을 함께 지킵니다.</p>
+<div class="prods al-cards">
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M12 5V3M9 8H7M17 8h-2M12 11v10M12 16c-2 0-4-1-5-3M12 18c2 0 4-1 5-3"/></svg></span><h3>3단 화환 제공</h3><p>협약 기업·단체의 임직원(회원)에게 장례가 생기면 3단 화환을 보내드립니다.</p></div>
+<div class="card navy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10z"/></svg></span><h3>기업 이름으로 기부</h3><p>장례 1건마다</p><div class="big" style="color:#e1d3ae">20만 원 기부</div><p class="small" style="color:#aab3c6;margin:0">협약 기업·단체 이름으로 원로 예술인 장례 지원 기금에 기부합니다.</p></div>
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><h3>투명한 공개</h3><p>기부 내역은 협약 기업 이름과 함께 활동 보고서로 공개합니다. 사회공헌(ESG) 실적으로 활용하실 수 있습니다.</p></div>
+</div>
+<ol class="al-steps"><li><b>01</b>협약 문의</li><li><b>02</b>협약 체결</li><li><b>03</b>임직원·회원 안내</li><li><b>04</b>혜택 시작</li></ol>
+<p class="small">협약 대상 범위(임직원 가족 포함 여부)는 협약 시 정합니다.</p>
+<div class="row" style="margin-top:24px"><a class="btn gold" href="#contact" data-type="협약"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 2 3-2 7 5-4 4-3-2-2 2-3-1z"/><path d="M11 10l3 3"/></svg></span>협약 문의하기</a></div>
+</div></section>
+<style>
+.eyebrow-al{margin:0 0 10px;color:var(--gold);font-weight:700;letter-spacing:.08em;font-size:14px}
+.al-cards .card .ic{display:flex}
+.al-cards .card .big{font-family:var(--serif);font-size:28px;margin:4px 0 10px}
+.al-steps{list-style:none;padding:0;margin:32px 0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:none}
+.al-steps li{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-weight:500;color:var(--navy);position:relative}
+.al-steps li b{display:block;font-family:var(--serif);color:var(--gold);font-size:15px;margin-bottom:2px}
+.al-steps li+li::before{content:"›";position:absolute;left:-9px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px}
+#alliance .btn .ic.sm{display:inline-flex;vertical-align:-4px}
+@media(max-width:900px){.al-steps{grid-template-columns:1fr 1fr}.al-steps li+li::before{display:none}#alliance br.pc{display:none}}
+</style>
 <section id="partner"><div class="wrap">
 <h2>당신의 후원이,<br><span style="color:#8a6a2f">누군가의 마지막을 지킵니다.</span></h2>
 <p class="lead">기업, 단체, 개인 누구나 함께할 수 있습니다.</p>
@@ -342,7 +366,7 @@ const CONFIG={
   {tier:"VIP 장례",name:"VIP 장례",price:"별도문의",won:0,vip:true,feat:true,items:["특별서비스: 국가 행사급 의전 시스템","특별서비스: 전문 경호팀 / 의전팀 배치","운구차량: 관내 이송 제공","빈소용품: 영좌설치, 품목일체","고인용품: 관, 수의, 용품일체","입관용품: 소렴과 대렴 용품 일체","장의차량: 리무진 및 장의버스 무제한","장지용품: 최고급 봉안함"],verified:true,extra:"금액은 상담 후 안내합니다."}],
  steps:[["장례 상담","장례가 발생하면 상담으로 절차와 비용을 안내합니다."],["장례 진행 및 서비스 지원","선택한 상품에 따라 장례 진행을 지원합니다."],["장지 및 봉안시설 선택 상담","제휴가 확정된 시설 중심으로 상담합니다."],["장례 이후 행정 절차 안내","장례 후 필요한 행정 절차를 안내합니다."]],
  report:{ready:false,text:"첫 번째 지원사업을 준비하고 있습니다.",future:["후원금 수입","장례 지원 건수","지원 사용 금액","현물 및 서비스 후원 내역","사업 운영비","잔여 재원","연간 활동 보고서"]},
- inquiry:["장례 발생 상담","장지 관련 상담","원로 예술인 장례 지원 문의","기업 후원 및 파트너십","기타 문의"],
+ inquiry:["장례 발생 상담","장지 관련 상담","원로 예술인 장례 지원 문의","기업 후원 및 파트너십","기업·단체 협약 문의","기타 문의"],
  faq:[
   ["상조서비스란 무엇인가요?","장례의 모든 절차를 전문 인력과 물품, 의전으로 대신 준비해 드리는 서비스입니다.",1],
   ["무료 회원가입 혜택이 있나요?","가입만 해도 장례 시 3단 화환을 무료로 드립니다.",1],
@@ -358,7 +382,7 @@ const PH="확인 후 입력 예정";
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
 /* 메뉴 */
 const main=[["상조상품","#products"],["장례부터 장지까지","#process"],["예술인 장례 지원","#support"],["후원·파트너십","#partner"]];
-const sub=[["지원 사례·활동 소식","#report"],["자주 묻는 질문","#faq"],["상담 신청","#contact"]];
+const sub=[["기업·단체 협약","#alliance"],["지원 사례·활동 소식","#report"],["자주 묻는 질문","#faq"],["상담 신청","#contact"]];
 $("#navList").innerHTML=main.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("")+
  `<li class="more"><button aria-expanded="false" aria-haspopup="true">더보기</button><ul>${sub.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("")}</ul></li>`;
 const tg=$(".menu-toggle"),nav=$("#nav"),more=$(".more");
@@ -380,7 +404,7 @@ const tel=$("#mTel");CONFIG.phone?tel.href="tel:"+CONFIG.phone.replace(/[^\d+]/g
 $("#faqList").innerHTML=CONFIG.faq.map(([q,a,ok])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 /* 폼 */
 const sel=$("#k");sel.innerHTML=CONFIG.inquiry.map(o=>`<option>${esc(o)}</option>`).join("");
-const map={상조:4,지원:2,추천:2,후원:3,기업:3};
+const map={상조:5,지원:2,추천:2,후원:3,기업:3,협약:4};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-type]");if(a)sel.selectedIndex=map[a.dataset.type]??0});
 /* 접수 서버로 보내기 */
 async function send(type,data,box,form,okMsg){const btn=form.querySelector("button[type=submit]");btn.disabled=true;box.innerHTML='<p class="small">보내는 중입니다…</p>';
