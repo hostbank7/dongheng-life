@@ -536,5 +536,39 @@ const mb=q(".mbar a");if(mb[0])mb[0].insertAdjacentHTML("afterbegin",svg("phone"
 q("#faqList summary").forEach(s=>{s.insertAdjacentHTML("afterbegin",'<span class="q">Q</span>');s.insertAdjacentHTML("beforeend",`<span class="chev">${svg("chev")}</span>`)});
 })();
 </script>
+<!-- 국화 띠·무대 조명·산 풍경 -->
+<style id="art-style">
+/* 2. 국화 이미지 밴드 */
+.band{position:relative;background:linear-gradient(120deg,#0f1a30,#1c2c4c);color:#fff;overflow:hidden;padding:72px 0}
+.band .wrap{position:relative;z-index:1;display:flex;align-items:center;gap:48px}
+.band .flower{flex:none;width:200px;height:200px;color:#d8bd85}
+.band blockquote{margin:0;font-family:var(--serif);font-size:clamp(22px,3.2vw,32px);line-height:1.5}
+.band blockquote span{color:#e1c98f}
+.band p{margin:14px 0 0;color:#aab3c6;font-size:14px;letter-spacing:.06em}
+.band::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(225,201,143,.15)}
+/* 3. 지원 섹션 무대 조명 */
+.charity{position:relative;overflow:hidden}
+.charity .stage{position:absolute;inset:0;pointer-events:none;z-index:0}
+.charity .wrap{position:relative;z-index:1}
+/* 4. 절차 섹션 산 풍경 */
+#process{position:relative;overflow:hidden;padding-bottom:180px}
+#process .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:200px;color:var(--gold);pointer-events:none}
+@media(max-width:900px){
+ .band{padding:52px 0}.band .wrap{flex-direction:column;text-align:center;gap:20px}.band .flower{width:130px;height:130px}
+ #process{padding-bottom:130px}#process .hills{height:130px}
+}
+</style>
+<script id="art-script">
+(()=>{const $=s=>document.querySelector(s);
+// 2. 국화 밴드 (선으로 그린 국화)
+let petals="";for(let r=0;r<3;r++){const n=[16,12,8][r],L=[92,68,44][r],W=[11,10,9][r];for(let i=0;i<n;i++){const a=360/n*i+(r*7);petals+=`<path d="M100 100 C ${100-W} ${100-L*.45}, ${100-W*.6} ${100-L}, 100 ${100-L} C ${100+W*.6} ${100-L}, ${100+W} ${100-L*.45}, 100 100" transform="rotate(${a} 100 100)" opacity="${[.55,.75,1][r]}"/>`}}
+const flower=`<svg class="flower" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">${petals}<circle cx="100" cy="100" r="9" fill="currentColor" opacity=".8"/></svg>`;
+$("#about")?.insertAdjacentHTML("afterend",`<section class="band" aria-label="문화예술인동행라이프의 약속"><div class="wrap">${flower}<div><blockquote>한 송이 국화처럼,<br><span>마지막을 정갈하고 품위 있게.</span></blockquote><p>문화예술인동행라이프가 끝까지 곁을 지킵니다</p></div></div></section>`);
+// 3. 무대 조명
+$("#support")?.insertAdjacentHTML("afterbegin",`<svg class="stage" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dfae" stop-opacity=".12"/><stop offset="1" stop-color="#f3dfae" stop-opacity="0"/></linearGradient><radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3dfae" stop-opacity=".16"/><stop offset="1" stop-color="#f3dfae" stop-opacity="0"/></radialGradient></defs><polygon points="930,0 990,0 1180,640 740,640" fill="url(#sp)"/><ellipse cx="960" cy="650" rx="240" ry="40" fill="url(#fl)"/><g stroke="#c9b27f" stroke-opacity=".18" fill="none"><path d="M0 0 C40 200 10 450 60 700M30 0 C70 220 40 460 95 700M60 0 C100 230 75 470 130 700"/><path d="M1200 0 C1160 200 1190 450 1140 700"/></g></svg>`);
+// 4. 산 풍경
+$("#process")?.insertAdjacentHTML("beforeend",`<svg class="hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L0 120 C150 70 260 60 380 100 C500 140 600 60 760 50 C900 40 1020 110 1200 90 L1200 200Z" fill="currentColor" opacity=".08"/><path d="M0 200 L0 150 C180 110 330 130 470 150 C620 170 760 110 900 120 C1040 130 1120 160 1200 150 L1200 200Z" fill="currentColor" opacity=".13"/></svg>`);
+})();
+</script>
 </body>
 </html>
