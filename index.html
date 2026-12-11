@@ -425,5 +425,92 @@ $("#joinForm").addEventListener("submit",e=>{e.preventDefault();
  $("#j-res").innerHTML=`<p class="ok">입력 형식은 정상입니다. 단, 데모 폼이므로 <b>가입이 완료되지 않았고 정보도 저장되지 않았습니다.</b> 회원 DB와 인증 연동 후 실제 가입이 가능합니다.</p>`;
 });
 </script>
+<!-- 아이콘·카드 디자인 -->
+<style id="icon-style">
+.ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);background:#fffaf0;margin-bottom:16px;flex:none}
+.ic svg{width:26px;height:26px}
+.ic.sm{width:22px;height:22px;border:0;background:none;margin:0 8px 0 0}
+.ic.sm svg{width:20px;height:20px}
+.card.navy .ic{background:transparent;color:#e1c98f;border-color:#e1c98f}
+.card,.prod,.status{border-radius:6px;box-shadow:0 2px 14px rgba(20,33,58,.06)}
+.card{border-top:3px solid var(--gold)}
+.prod{border-radius:6px;border-top:3px solid var(--line)}
+.prod.feat{border-top-width:3px}
+.prod .ph{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.prod .ph .ic{width:44px;height:44px;margin:0}
+.prod .ph .ic svg{width:22px;height:22px}
+.prod li{list-style:none;position:relative;padding-left:6px}
+.prod ul{padding-left:16px}
+.prod li::before{content:"";position:absolute;left:-12px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.steps{border-top:0;gap:14px}
+.step{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:6px;position:relative}
+.step .ic{display:flex;width:46px;height:46px;margin-bottom:10px}
+.step .ic svg{width:23px;height:23px}
+.step b{font-size:15px;letter-spacing:.05em}
+.targets li,.ways li{display:inline-flex;align-items:center;border-radius:999px}
+.targets li .ic.sm{color:#e1c98f}
+.ways li .ic.sm{color:var(--gold)}
+.promo{border-radius:6px}
+.promo .ic{display:flex;background:transparent;color:#e1c98f;border-color:#e1c98f;margin:0 0 10px;width:46px;height:46px}
+.btn .ic.sm{color:inherit;margin-right:6px}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:6px}
+.mbar svg{width:19px;height:19px}
+.charity .heart{color:#e1c98f;margin-bottom:12px}
+.charity .heart svg{width:34px;height:34px}
+summary{list-style:none;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary .q{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#e1c98f;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:var(--serif)}
+summary .chev{margin-left:auto;flex:none;width:18px;height:18px;color:var(--gold);transition:transform .2s}
+details[open] summary .chev{transform:rotate(180deg)}
+details p{padding-left:40px}
+.status{display:flex;gap:18px;align-items:flex-start}
+.status .ic{margin:0}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.step{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:start}.step .ic{grid-row:span 3;margin:0}.step h3{margin-top:2px!important}.step p{margin:4px 0 0}}
+</style>
+<script id="icon-script">
+(()=>{const P={
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+pen:'<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+seal:'<circle cx="12" cy="9" r="6"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/><path d="M10 9l1.5 1.5L14.5 7.5"/>',
+doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+lotus:'<path d="M12 20c-4 0-8-2-9-6 3 0 6 1 9 4 3-3 6-4 9-4-1 4-5 6-9 6z"/><path d="M12 18c-2-2-3-5-3-8 1 0 2 .5 3 1.5 1-1 2-1.5 3-1.5 0 3-1 6-3 8zM12 11.5V5"/>',
+crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+candle:'<path d="M9 21V10h6v11M8 21h8"/><path d="M12 10V8M12 3c1.5 1.5 1.5 3 0 4-1.5-1-1.5-2.5 0-4z"/>',
+tree:'<path d="M12 21v-6M12 3l6 8h-3l4 5H5l4-5H6z"/>',
+clip:'<path d="M8 4h8v3H8zM6 5H5v16h14V5h-1"/><path d="M9 12l2 2 4-4M9 17h6"/>',
+gift:'<path d="M4 10h16v11H4zM3 7h18v3H3zM12 7v14"/><path d="M12 7c-1-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-4-2-5 1z"/>',
+heart:'<path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10z"/>',
+building:'<path d="M4 21V5l8-2v18M12 8h8v13M3 21h18M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',
+hands:'<path d="M3 12l4-4 4 2 3-2 7 5-4 4-3-2-2 2-3-1z"/><path d="M11 10l3 3"/>',
+people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
+chev:'<path d="M6 9l6 6 6-6"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+const ic=(k,c="")=>`<span class="ic ${c}">${svg(k)}</span>`;
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+// 정액제 카드
+["shield","seal","doc"].forEach((k,i)=>{const c=q("#trust .card")[i];c&&c.insertAdjacentHTML("afterbegin",ic(k))});
+// 상품
+["lotus","lotus","star","crown"].forEach((k,i)=>{const p=q("#prodList .prod")[i];if(!p)return;const h=p.querySelector("h3"),t=p.querySelector("p.small");const w=document.createElement("div");w.className="ph";w.innerHTML=ic(k);const d=document.createElement("div");t&&d.append(t);d.append(h);w.append(d);(p.querySelector(".tag")||p.firstChild).after?((p.querySelector(".tag"))?p.querySelector(".tag").after(w):p.prepend(w)):p.prepend(w)});
+// 단계
+["phone","candle","tree","clip"].forEach((k,i)=>{const s=q("#stepList .step")[i];s&&s.insertAdjacentHTML("afterbegin",ic(k))});
+// 프로모션
+const pr=q(".promo>p")[0];pr&&pr.insertAdjacentHTML("afterbegin",ic("gift"));
+// 지원 대상, 후원 방법
+["mic","star","heart","people"].forEach((k,i)=>{const l=q("#support .targets li")[i];l&&l.insertAdjacentHTML("afterbegin",ic(k,"sm"))});
+["building","gift","hands","people","heart","star"].forEach((k,i)=>{const l=q("#partner .ways li")[i];l&&l.insertAdjacentHTML("afterbegin",ic(k,"sm"))});
+q("#support h2")[0]?.insertAdjacentHTML("beforebegin",`<div class="heart">${svg("heart")}</div>`);
+// 보고서
+q("#reportBox")[0]?.insertAdjacentHTML("afterbegin",ic("chart"));
+// 하단 고정 바
+const mb=q(".mbar a");if(mb[0])mb[0].insertAdjacentHTML("afterbegin",svg("phone"));if(mb[1])mb[1].insertAdjacentHTML("afterbegin",svg("pen"));
+// 자주 묻는 질문
+q("#faqList summary").forEach(s=>{s.insertAdjacentHTML("afterbegin",'<span class="q">Q</span>');s.insertAdjacentHTML("beforeend",`<span class="chev">${svg("chev")}</span>`)});
+})();
+</script>
 </body>
 </html>
