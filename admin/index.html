@@ -229,5 +229,76 @@ $("#csv").onclick = () => {
 $("#setupNote").hidden = !!API_URL;
 if (KEY && API_URL) load().then(() => showApp(true)).catch(() => { KEY = ""; try { sessionStorage.removeItem("adh_key"); } catch (e) {} });
 </script>
+<!-- 관리자 페이지 디자인 -->
+<style id="adm-style">
+body{background:#f4efe4}
+header{background:linear-gradient(120deg,#111c32,#1f3254);box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.bar{padding:14px 24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #e1c98f;color:#e1c98f;display:flex;align-items:center;justify-content:center}
+.brand .mark svg{width:20px;height:20px}
+.hbtn{display:inline-flex;align-items:center;gap:6px;border-radius:8px;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);padding:8px 14px;transition:background .15s,border-color .15s}
+.hbtn:hover{background:rgba(255,255,255,.12);border-color:#e1c98f}
+.hbtn svg{width:16px;height:16px;color:#e1c98f}
+main{padding:28px 24px 60px}
+/* 로그인 */
+.login{max-width:420px;margin:70px auto;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--gold);box-shadow:0 18px 50px rgba(20,33,58,.12);padding:38px 34px;text-align:center}
+.login .lock{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:#f7f2e8;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center}
+.login .lock svg{width:28px;height:28px}
+.login h1{font-size:24px}
+.login form{text-align:left}
+.login input[type=password]{border-radius:8px;padding:14px 16px;font-size:16px;border-color:var(--line)}
+.login input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,78,.18)}
+#loginBtn{width:100%;border-radius:8px;padding:14px;font-size:16px;font-weight:700;background:var(--gold);border-color:var(--gold);color:#1b1608;box-shadow:0 6px 18px rgba(176,141,78,.3)}
+.login .msg{text-align:center}
+/* 통계 */
+.stats{gap:16px;margin-bottom:26px}
+.stat{border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 18px rgba(20,33,58,.06);border-color:#e7dcc6}
+.stat .si{flex:none;width:46px;height:46px;border-radius:12px;background:#f3ead7;color:var(--gold);display:flex;align-items:center;justify-content:center}
+.stat .si svg{width:23px;height:23px}
+.stat b{font-size:28px}
+.stat.alert{background:#fff6f3;border-color:#f0cfc6}
+.stat.alert .si{background:#fbe3dc;color:var(--new)}
+/* 탭 */
+.tabs{border:0;background:#e9e0cd;padding:5px;border-radius:12px;display:inline-flex;gap:4px;margin-bottom:18px}
+.tab{border-radius:9px;padding:9px 18px;color:#4a4f5a;transition:background .15s}
+.tab:hover{background:rgba(255,255,255,.5)}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(20,33,58,.25)}
+/* 검색·필터 */
+.tools input[type=search],.tools select{border-radius:10px;padding:12px 14px;border-color:var(--line);background-color:#fff}
+.tools input[type=search]{padding-left:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08d4e' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center/18px}
+.tools select{min-width:140px}
+.tools input:focus,.tools select:focus,.side select:focus,.side textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,78,.18)}
+/* 목록 */
+.list{gap:12px}
+.item{border-radius:12px;border-color:#e7dcc6;border-left-width:5px;padding:18px 20px;box-shadow:0 3px 14px rgba(20,33,58,.05);transition:box-shadow .15s,transform .15s}
+.item:hover{box-shadow:0 8px 24px rgba(20,33,58,.10);transform:translateY(-1px)}
+.badge{border-radius:999px;padding:2px 10px;font-weight:500}
+.type{border-radius:999px;padding:2px 10px}
+.who{font-size:17px}
+.who a{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:2px 10px;border-radius:999px;background:#eef1f7;text-decoration:none;font-size:14px}
+.who a::before{content:"";width:13px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314213a' stroke-width='2'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E") no-repeat center/contain}
+.kind{border-radius:999px;padding:2px 10px}
+.body{background:#faf6ee;border-radius:8px;padding:10px 12px;margin-top:8px}
+.side select,.side textarea{border-radius:8px;border-color:var(--line)}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:12px}
+.item a[href^=mailto]{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line);font-size:14px}
+.side select,.tools select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08d4e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;padding-right:38px}
+.side select{padding-top:10px;padding-bottom:10px;font-weight:500}
+@media(max-width:820px){.bar{padding:12px 16px}.bar .sp{display:none}.brand{flex:1 1 100%}#refresh,#csv,#logout{flex:1;justify-content:center;padding:8px 4px;font-size:13px;white-space:nowrap}.hbtn svg{display:none}.stats{gap:10px}.stat{padding:14px 12px;gap:10px}.stat .si{display:none}.stat b{font-size:24px}.tabs{display:flex;width:100%}.tab{flex:1;padding:9px 4px;font-size:14px;white-space:nowrap}.tab .n{margin-left:3px}.tools select{flex:1 1 100%}main{padding:20px 16px 60px}}
+</style>
+<script id="adm-script">
+(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={heart:'<path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ref:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>'};
+const q=s=>document.querySelector(s);
+q(".brand")?.insertAdjacentHTML("afterbegin",`<span class="mark">${sv(I.heart)}</span>`);
+const br=q(".brand");if(br&&!br.querySelector(".bt")){const d=document.createElement("div");d.className="bt";while(br.childNodes.length>1)d.appendChild(br.childNodes[1]);br.appendChild(d)}
+q(".login")?.insertAdjacentHTML("afterbegin",`<div class="lock">${sv(I.lock)}</div>`);
+[["#sJoin","user"],["#sContact","chat"],["#sNew","bell"],["#sToday","cal"]].forEach(([id,k])=>{const st=q(id)?.closest(".stat");if(st){const w=document.createElement("div");while(st.firstChild)w.appendChild(st.firstChild);st.insertAdjacentHTML("afterbegin",`<span class="si">${sv(I[k])}</span>`);st.appendChild(w)}});
+[["#refresh","ref"],["#csv","dl"],["#logout","out"]].forEach(([id,k])=>q(id)?.insertAdjacentHTML("afterbegin",sv(I[k])));
+})();
+</script>
 </body>
 </html>
