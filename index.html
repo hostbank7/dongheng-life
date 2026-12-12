@@ -144,6 +144,8 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style id="nav-fit">nav a,.hbtns .btn,nav .more>button{white-space:nowrap}
+@media(min-width:901px) and (max-width:1180px){nav>ul{gap:0}nav a,nav .more>button{padding:8px 7px;font-size:13.5px}.hbtns .btn{padding:8px 11px}.hbtns .btn+.btn{display:none}}</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -381,8 +383,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&"
 const PH="확인 후 입력 예정";
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
 /* 메뉴 */
-const main=[["상조상품","#products"],["장례부터 장지까지","#process"],["예술인 장례 지원","#support"],["후원·파트너십","#partner"]];
-const sub=[["기업·단체 협약","#alliance"],["지원 사례·활동 소식","#report"],["자주 묻는 질문","#faq"],["상담 신청","#contact"]];
+const main=[["상조상품","#products"],["장례부터 장지까지","#process"],["예술인 장례 지원","#support"],["기업·단체 협약","#alliance"],["후원·파트너십","#partner"]];
+const sub=[["지원 사례·활동 소식","#report"],["자주 묻는 질문","#faq"],["상담 신청","#contact"]];
 $("#navList").innerHTML=main.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("")+
  `<li class="more"><button aria-expanded="false" aria-haspopup="true">더보기</button><ul>${sub.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("")}</ul></li>`;
 const tg=$(".menu-toggle"),nav=$("#nav"),more=$(".more");
