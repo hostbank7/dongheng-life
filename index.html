@@ -589,5 +589,67 @@ const cards=document.querySelectorAll("#about .two .card");
 [altar,stage].forEach((s,i)=>cards[i]?.insertAdjacentHTML("afterbegin",`<div class="card-art">${s}</div>`));
 })();
 </script>
+<!-- 상담 신청 폼 디자인 -->
+<style id="cform-style">
+#contact .cbox{display:grid;grid-template-columns:340px minmax(0,1fr);margin-top:32px;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px rgba(20,33,58,.10);border:1px solid var(--line);background:var(--paper)}
+#contact .cside{background:linear-gradient(160deg,#14213a,#22355a);color:#fff;padding:40px 34px;position:relative;overflow:hidden}
+#contact .cside::after{content:"";position:absolute;right:-90px;bottom:-90px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(225,201,143,.18)}
+#contact .cside h3{color:#fff;font-size:21px;margin:0 0 6px}
+#contact .cside .sub{color:#aab3c6;font-size:14px;margin:0 0 26px}
+#contact .ctel{display:block;text-decoration:none;color:#e1c98f;font-family:var(--serif);font-size:34px;line-height:1.2;margin:4px 0 4px}
+#contact .ctel small{display:block;font-family:var(--sans);font-size:13px;color:#cfd5e3;letter-spacing:.04em}
+#contact .cpts{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+#contact .cpts li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#d3d9e6}
+#contact .cpts svg{flex:none;width:20px;height:20px;color:#e1c98f;margin-top:1px}
+#contact .cpts b{display:block;color:#fff;font-weight:500;font-size:15px}
+#contact form{max-width:none;margin:0;padding:38px 40px;gap:18px;grid-template-columns:1fr 1fr}
+#contact form>div{grid-column:1/-1}
+#contact form>.half{grid-column:auto}
+#contact form label{font-size:14px;color:var(--navy);font-weight:600;margin-bottom:8px}
+#contact form label .req{color:var(--gold);margin-left:3px}
+#contact form input:not([type=checkbox]),#contact form select,#contact form textarea{border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px 16px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+#contact form input:focus,#contact form select:focus,#contact form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,78,.18)}
+#contact form select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08d4e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;padding-right:44px}
+#contact form textarea{resize:vertical;min-height:130px}
+#contact .agree{background:#f7f2e8;border-radius:8px;padding:14px 16px}
+#contact .agree label{display:flex;gap:10px;align-items:flex-start;font-weight:400!important;color:var(--ink)!important;margin:0;font-size:14px;line-height:1.6}
+#contact .agree input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:22px!important;height:22px;margin:1px 0 0!important;border:1.5px solid var(--gold);border-radius:5px;background:#fff;cursor:pointer;display:grid;place-content:center}
+#contact .agree input[type=checkbox]:checked{background:var(--gold)}
+#contact .agree input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#contact form button[type=submit]{grid-column:1/-1;justify-self:stretch!important;border-radius:8px;padding:17px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(176,141,78,.35)}
+#contact form button[type=submit] svg{width:20px;height:20px}
+#contact .safe{grid-column:1/-1;margin:-6px 0 0;text-align:center;font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;justify-content:center}
+#contact .safe svg{width:15px;height:15px;color:var(--gold)}
+#contact .err:empty{display:none}
+@media(max-width:900px){
+ #contact .cbox{grid-template-columns:1fr;border-radius:10px}
+ #contact .cside{padding:28px 24px}
+ #contact .cside .sub{margin-bottom:16px}
+ #contact .cpts{display:none}
+ #contact form{grid-template-columns:1fr;padding:26px 20px}
+ #contact form>.half{grid-column:1/-1}
+}
+</style>
+<script id="cform-script">
+(()=>{const f=document.getElementById("form");if(!f)return;
+const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const telRaw=(typeof CONFIG!=="undefined"&&CONFIG.phone)||"1688-4012";
+const box=document.createElement("div");box.className="cbox";
+box.innerHTML=`<aside class="cside"><h3>전화 한 통이면 충분합니다</h3><p class="sub">급한 장례는 바로 전화 주세요.</p>
+<a class="ctel" href="tel:${telRaw.replace(/[^\d+]/g,"")}"><small>24시간 장례 상담</small>${telRaw}</a>
+<ul class="cpts"><li>${sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<div><b>24시간 연중무휴</b>새벽에도, 명절에도 바로 연결됩니다.</div></li>
+<li>${sv('<path d="M5 12l4 4 10-10"/>')}<div><b>상담은 무료</b>상담만 받으셔도 비용이 없습니다.</div></li>
+<li>${sv('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>')}<div><b>개인정보 안전 보호</b>상담 목적 외에는 쓰지 않습니다.</div></li></ul></aside>`;
+f.parentNode.insertBefore(box,f);box.appendChild(f);
+const wrap=id=>document.getElementById(id)?.closest("form>div");
+["n","t"].forEach(id=>wrap(id)?.classList.add("half"));
+[["n"],["t"],["m"]].forEach(([id])=>{const l=f.querySelector(`label[for=${id}]`);l&&l.insertAdjacentHTML("beforeend",'<span class="req">*</span>')});
+document.getElementById("n").placeholder="성함을 입력해 주세요";
+document.getElementById("m").placeholder="궁금하신 점을 편하게 적어 주세요. (예: 장례 절차, 비용, 장지 문의)";
+const cb=document.getElementById("c");if(cb){cb.closest("form>div").classList.add("agree");const lb=cb.closest("label"),sp=document.createElement("span");while(cb.nextSibling)sp.appendChild(cb.nextSibling);lb.appendChild(sp)}
+const b=f.querySelector("button[type=submit]");b.insertAdjacentHTML("afterbegin",sv('<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>'));
+b.insertAdjacentHTML("afterend",`<p class="safe">${sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}보내주신 정보는 암호화되어 안전하게 전달됩니다.</p>`);
+})();
+</script>
 </body>
 </html>
