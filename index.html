@@ -651,5 +651,59 @@ const b=f.querySelector("button[type=submit]");b.insertAdjacentHTML("afterbegin"
 b.insertAdjacentHTML("afterend",`<p class="safe">${sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}보내주신 정보는 암호화되어 안전하게 전달됩니다.</p>`);
 })();
 </script>
+<!-- 회원가입 폼 디자인 -->
+<style id="jform-style">
+#joinPage .jhero{position:relative;overflow:hidden;margin:26px 0 0;border-radius:10px 10px 0 0;background:linear-gradient(150deg,#14213a,#22355a);color:#fff;padding:30px 32px;display:flex;gap:22px;align-items:center}
+#joinPage .jhero::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(225,201,143,.2)}
+#joinPage .jhero .gift{flex:none;width:64px;height:64px;border-radius:50%;border:1px solid #e1c98f;color:#e1c98f;display:flex;align-items:center;justify-content:center}
+#joinPage .jhero .gift svg{width:32px;height:32px}
+#joinPage .jhero p{margin:0}
+#joinPage .jhero .t1{font-size:14px;color:#cfd5e3}
+#joinPage .jhero .t2{font-family:var(--serif);font-size:24px;color:#fff;line-height:1.35;margin-top:4px}
+#joinPage .jhero .t2 span{color:#e1c98f}
+#joinPage .jchips{list-style:none;margin:0;padding:14px 32px;display:flex;flex-wrap:wrap;gap:8px 18px;background:#efe6d2;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+#joinPage .jchips li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--navy)}
+#joinPage .jchips svg{width:17px;height:17px;color:var(--gold)}
+#joinPage .benefit{display:none}
+#joinForm{max-width:none;margin:0;padding:32px;gap:18px;background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;box-shadow:0 10px 40px rgba(20,33,58,.10)}
+#joinForm label{font-size:14px;color:var(--navy);font-weight:600;margin-bottom:8px}
+#joinForm label .req{color:var(--gold);margin-left:3px}
+#joinForm input:not([type=checkbox]){border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px 16px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+#joinForm input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,78,.18)}
+#joinForm .agree{background:#f7f2e8;border-radius:8px;padding:14px 16px}
+#joinForm .agree label{display:flex;gap:10px;align-items:flex-start;font-weight:400!important;color:var(--ink);margin:0;font-size:14px;line-height:1.6}
+#joinForm .agree input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:22px!important;height:22px;margin:1px 0 0!important;border:1.5px solid var(--gold);border-radius:5px;background:#fff;cursor:pointer;display:grid;place-content:center}
+#joinForm .agree input[type=checkbox]:checked{background:var(--gold)}
+#joinForm .agree input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#joinForm button[type=submit]{justify-self:stretch!important;border-radius:8px;padding:17px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(176,141,78,.35)}
+#joinForm button[type=submit] svg{width:20px;height:20px}
+#joinForm .safe{margin:-6px 0 0;text-align:center;font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;justify-content:center}
+#joinForm .safe svg{width:15px;height:15px;color:var(--gold)}
+#joinForm .err:empty{display:none}
+#joinPage #j-res{margin-top:0!important}
+#joinPage #j-res .ok{border-radius:0 0 10px 10px;border:1px solid var(--line);border-top:0;background:var(--paper);box-shadow:0 10px 40px rgba(20,33,58,.10)}
+#joinPage #j-res .ok .btn{border-radius:8px}
+@media(max-width:900px){
+ #joinPage .jhero{padding:24px 20px;gap:16px}
+ #joinPage .jhero .gift{width:52px;height:52px}#joinPage .jhero .gift svg{width:26px;height:26px}
+ #joinPage .jhero .t2{font-size:20px}
+ #joinPage .jchips{padding:12px 20px}
+ #joinForm{padding:24px 20px}
+}
+</style>
+<script id="jform-script">
+(()=>{const f=document.getElementById("joinForm");if(!f)return;
+const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ok=sv('<path d="M5 12l4 4 10-10"/>');
+f.insertAdjacentHTML("beforebegin",`<div class="jhero"><span class="gift">${sv('<path d="M4 10h16v11H4zM3 7h18v3H3zM12 7v14"/><path d="M12 7c-1-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-4-2-5 1z"/>')}</span><div><p class="t1">무료회원 전용 혜택</p><p class="t2">장례 시 <span>3단 화환</span>을<br>무료로 보내드립니다</p></div></div>
+<ul class="jchips"><li>${ok}가입비 0원</li><li>${ok}3단 화환 무료</li><li>${ok}1분이면 가입 완료</li></ul>`);
+["j-n","j-t","j-e"].forEach(id=>{const l=f.querySelector(`label[for=${id}]`);l&&l.insertAdjacentHTML("beforeend",'<span class="req">*</span>')});
+document.getElementById("j-n").placeholder="성함을 입력해 주세요";
+document.getElementById("j-e").placeholder="예: name@example.com";
+const cb=document.getElementById("j-c");if(cb){cb.closest("form>div").classList.add("agree");const lb=cb.closest("label"),sp=document.createElement("span");while(cb.nextSibling)sp.appendChild(cb.nextSibling);lb.appendChild(sp)}
+const b=f.querySelector("button[type=submit]");b.insertAdjacentHTML("afterbegin",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>'));
+b.insertAdjacentHTML("afterend",`<p class="safe">${sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}보내주신 정보는 암호화되어 안전하게 전달됩니다.</p>`);
+})();
+</script>
 </body>
 </html>
