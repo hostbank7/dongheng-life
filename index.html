@@ -707,5 +707,40 @@ const b=f.querySelector("button[type=submit]");b.insertAdjacentHTML("afterbegin"
 b.insertAdjacentHTML("afterend",`<p class="safe">${sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}보내주신 정보는 암호화되어 안전하게 전달됩니다.</p>`);
 })();
 </script>
+<!-- 큰 글씨·프리텐다드 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style id="bigtype">
+:root{--sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mute:#4a4d55}
+body{font-size:18px;line-height:1.75;letter-spacing:-.01em}
+.lead{font-size:19px;max-width:700px}
+h2{font-size:clamp(27px,3.8vw,40px)}
+h3{font-size:22px}
+.small{font-size:15.5px}
+footer{font-size:16px}
+.btn{font-size:17px}
+nav a,.more>button{font-size:16px}
+.hbtns .btn{font-size:15px}
+.mbar a{font-size:17px}
+.hero p{font-size:21px}
+.prod li{font-size:17px}.price{font-size:38px}.tag{font-size:14px}
+.trust .card h3{font-size:22px}.trust .big{font-size:28px}
+.step b{font-size:17px}
+.targets li{font-size:16px}.ways li{font-size:17px}
+.band p{font-size:16px}
+.eyebrow-al{font-size:15px}.al-steps li b{font-size:16px}.al-cards .card .big{font-size:30px}
+summary{font-size:19px}details p{font-size:17px}summary .q{font-size:15px}
+.demo{font-size:16px}.err{font-size:15px}label{font-size:17px}.chk{font-size:14px}
+.legal p,.legal li{font-size:17px}.legal h3{font-size:20px}
+#contact form label,#joinForm label{font-size:16px}
+#contact .agree label,#joinForm .agree label{font-size:16px}
+#contact form input:not([type=checkbox]),#contact form select,#contact form textarea,#joinForm input:not([type=checkbox]){font-size:17px}
+#contact form button[type=submit],#joinForm button[type=submit]{font-size:19px}
+#contact .safe,#joinForm .safe{font-size:14.5px}
+#contact .cside h3{font-size:23px}#contact .cside .sub{font-size:16px}#contact .ctel small{font-size:15px}
+#contact .cpts li{font-size:16px}#contact .cpts b{font-size:17px}
+#joinPage .jchips li{font-size:16px}#joinPage .jhero .t1{font-size:15px}
+@media(min-width:901px) and (max-width:1180px){nav a,nav .more>button{font-size:14.5px;padding:8px 6px}.hbtns .btn{font-size:14px}}
+@media(max-width:900px){body{font-size:17.5px}.lead{font-size:18px}.hero .herotext>p:not(:first-child){font-size:20px}.hero .row .btn{font-size:18px}nav.show a{font-size:18px}}
+</style>
 </body>
 </html>
